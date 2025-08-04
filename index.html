@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather App</h1>
+            <p>Get current weather for your location</p>
+        </header>
+
+        <div class="weather-card" id="weatherCard">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Getting your location...</p>
+            </div>
+
+            <div class="weather-content" id="weatherContent" style="display: none;">
+                <div class="weather-main">
+                    <div class="weather-icon" id="weatherIcon">🌤️</div>
+                    <div class="temperature" id="temperature">--°C</div>
+                    <div class="weather-description" id="weatherDescription">Loading...</div>
+                </div>
+
+                <div class="location-info">
+                    <div class="location" id="location">📍 Getting location...</div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🌡️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Feels like</span>
+                            <span class="detail-value" id="feelsLike">--°C</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">💧</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Humidity</span>
+                            <span class="detail-value" id="humidity">--%</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">💨</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Wind Speed</span>
+                            <span class="detail-value" id="windSpeed">-- km/h</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">👁️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Visibility</span>
+                            <span class="detail-value" id="visibility">-- km</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">🌡️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Pressure</span>
+                            <span class="detail-value" id="pressure">-- hPa</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">☁️</span>
+                        <div class="detail-content">
+                            <span class="detail-label">Cloudiness</span>
+                            <span class="detail-value" id="cloudiness">--%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="refresh-section">
+                    <button class="refresh-btn" id="refreshBtn">
+                        🔄 Refresh Weather
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="error-icon">❌</div>
+                <h3>Oops! Something went wrong</h3>
+                <p id="errorText">Unable to get weather data</p>
+                <button class="retry-btn" id="retryBtn">🔄 Try Again</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Weather data provided by OpenWeatherMap</p>
+            <p>Made with ❤️ for weather enthusiasts</p>
+        </footer>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <div class="chat-button" id="chatButton">
+        <span class="chat-icon">💬</span>
+        <span class="chat-text">Chat</span>
+    </div>
+
+    <!-- Chatbot Interface -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <span class="bot-avatar">🤖</span>
+                <div class="bot-info">
+                    <h3>Weather Assistant</h3>
+                    <span class="bot-status">Online</span>
+                </div>
+            </div>
+            <button class="close-chat" id="closeChat">✕</button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <p>Hello! I'm your AI Weather Assistant powered by Google Gemini. Ask me anything about weather, climate, or this app! I can analyze your current weather data and provide personalized insights. 🌤️🤖</p>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-input-area">
+            <div class="input-container">
+                <input type="text" id="chatInput" placeholder="Type your message..." maxlength="500">
+                <button class="send-button" id="sendButton">
+                    <span class="send-icon">📤</span>
+                </button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-action" data-message="What's the weather like today?">🌤️ Today's weather</button>
+                <button class="quick-action" data-message="How do I read weather data?">📊 Weather info</button>
+                <button class="quick-action" data-message="Tell me about weather patterns">🌪️ Weather patterns</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
